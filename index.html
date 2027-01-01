@@ -231,7 +231,7 @@ const list=F.map((f,i)=>{if(!f.l.includes(z)||f.a>r[2]||(f.q=="m"&&time!=3)||(f.
 let n=R()*list.reduce((s,a)=>s+a[1],0),i=list[0][0];for(const a of list){if((n-=a[1])<=0){i=a[0];break}}
 const f=F[i],w=+(f.a+R()**2*(Math.min(f.z,r[2])-f.a)).toFixed(2);return{i,w,p:Math.max(3,Math.round(w*f.h*(1+f.r*.15)))}}
 function pull(){if(!fs)return say("Lempar kail dulu 🎣");if(fs.st=="wait")return stopFish("Terlalu cepat! Ikan kabur");
-if(fs.st=="bite"){const c=pick(),f=F[c.i];fs={st:"fight",c,ten:45,pr:30,zc:50,dir:1,diff:(1+f.r*.3+wx*.15)/RODS[G.rod][3]*(wx>1?1-G.up.mesin*.04:1),b:fs.b};$("mini").style.display="block";$("mt").innerHTML=G.rod==3?"🕸️ Tarik jaring!":"🐟 Ada "+RN[f.r].toLowerCase()+" melawan!"}}
+if(fs.st=="bite"){const c=pick(),f=F[c.i];fs={st:"fight",c,ten:45,pr:30,zc:50,dir:1,diff:(1+f.r*.3+wx*.15)/RODS[G.rod][3]*(wx>1?1-G.up.mesin*.04:1),b:fs.b};$("mini").style.display="block";$("msg").innerHTML="";$("mt").innerHTML=G.rod==3?"🕸️ Tarik jaring!":"🐟 Ikan "+RN[f.r].toLowerCase()+" melawan!"}}
 function land(){const c=fs.c,f=F[c.i],list=[c];if(G.rod==3)for(let k=Math.floor(R()*4)+1;k>0;k--)list.push(pick());
 const got=list.slice(0,cap()-G.cargo.length);daily();
 for(const x of got){const d=G.dex[x.i]||(G.dex[x.i]={n:0,max:0});d.n++;d.max=Math.max(d.max,x.w);G.cargo.push(x);G.tot++;G.totKg+=x.w;G.m.n++;G.m.big=Math.max(G.m.big,x.w);G.xp+=10+F[x.i].r*20}
